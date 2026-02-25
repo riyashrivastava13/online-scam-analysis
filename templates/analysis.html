@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Trend Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <h2>Online Scam Complaint & Fraud Trend Analysis</h2>
+    <a href="/">Home</a>
+    <a href="/attacks">Cyber Attacks</a>
+    <a href="/password">Password Checker</a>
+    <a href="/tips">Cyber Tips</a>
+    <a href="/analysis">Data Analysis</a>
+    <a href="/contact">Contact</a>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+    <h1>📊 Real-Time Fraud Complaint Analysis</h1>
+
+    <p>
+        This graph shows the most reported scam categories based on real complaint data.
+        Understanding trends helps detect which fraud types are increasing.
+    </p>
+
+    <!-- GRAPH -->
+    <img src="{{ url_for('static', filename='graph.png') }}?v={{ range(1,1000)|random }}" width="700">
+
+</div>
+
+</body>
+</html>

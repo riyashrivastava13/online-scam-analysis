@@ -68,6 +68,35 @@ def analysis():
 
     return render_template("analysis.html")
 
+@app.route("/ai", methods=["GET", "POST"])
+def ai():
+    result = ""
+
+    if request.method == "POST":
+        msg = request.form["message"].lower()
+
+        # Simple AI Knowledge Base (Scam Indicators)
+        scam_words = [
+            "otp", "urgent", "bank", "verify", "click link",
+            "win prize", "lottery", "free money", "account blocked",
+            "update kyc", "limited time", "offer expires"
+        ]
+
+        score = 0
+        for word in scam_words:
+            if word in msg:
+                score += 1
+
+        # AI Decision Logic
+        if score >= 3:
+            result = "⚠️ High Risk: This message looks like a SCAM."
+        elif score == 2:
+            result = "⚠️ Suspicious: Be careful before responding."
+        else:
+            result = "✅ Looks Safe, but stay alert."
+
+    return render_template("ai_check.html", result=result)    
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)    

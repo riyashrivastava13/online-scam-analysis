@@ -2,4 +2,4 @@ Flask
 pandas
 matplotlib
 gunicorn
-from sklearn.feature_extraction.text import CountVectorizer
+scikit-learn

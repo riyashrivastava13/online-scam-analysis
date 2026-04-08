@@ -1,24 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Fraud Trend Analysis</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block content %}
 
-<!-- NAVBAR -->
-<div class="navbar">
-    <h2>Online Scam Complaint & Fraud Trend Analysis</h2>
-    <a href="/">Home</a>
-    <a href="/attacks">Cyber Attacks</a>
-    <a href="/password">Password Checker</a>
-    <a href="/tips">Cyber Tips</a>
-    <a href="/analysis">Data Analysis</a>
-    <a href="/contact">Contact</a>
-</div>
-
-<!-- CONTENT -->
 <div class="container">
     <h1>📊 Real-Time Fraud Complaint Analysis</h1>
 
@@ -28,9 +11,8 @@
     </p>
 
     <!-- GRAPH -->
-    <img src="{{ url_for('static', filename='graph.png') }}?v={{ range(1,1000)|random }}" width="700">
-
+    <img src="{{ url_for('static', filename='graph.png') }}?
+    v={{ range(1,1000)|random }}" width="700">
 </div>
 
-</body>
-</html>
+{% endblock %}

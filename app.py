@@ -1,3 +1,5 @@
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.linear_model import LogisticRegression
 import os
 from flask import Flask, render_template, request
 import matplotlib
@@ -7,6 +9,68 @@ import matplotlib.pyplot as plt
 
 
 app = Flask(__name__)
+
+# ---------------- MACHINE LEARNING MODEL ----------------
+
+messages = [
+    # Scam
+    "Win money now",
+    "Click this link",
+    "Your OTP is 1234",
+    "Urgent verify account",
+    "You won a lottery",
+    "Free money offer",
+    "Limited time offer click now",
+    "Update your bank details",
+    "Your account is blocked",
+    "Verify your KYC immediately",
+    "Send OTP to continue",
+    "Claim your prize now",
+    "Congratulations you won cash",
+    "Click here to claim reward",
+    "Urgent action required",
+    "Account suspended verify now",
+    "You have won iphone",
+    "Bank alert verify details",
+    "Lottery winner contact now",
+    "Get instant loan approval",
+
+    # Safe
+    "Hello friend",
+    "Meeting tomorrow",
+    "Happy birthday",
+    "Let's go for lunch",
+    "Call me when free",
+    "See you in class",
+    "Good morning",
+    "How are you doing",
+    "Project submission tomorrow",
+    "Let's study together",
+    "Dinner plan tonight",
+    "Can you send notes",
+    "Where are you",
+    "See you soon",
+    "All the best for exam",
+    "Thanks for help",
+    "Good night",
+    "Let's meet in library",
+    "Assignment completed",
+    "Join the meeting at 5"
+]
+
+labels = [
+    1,1,1,1,1,1,1,1,1,1,
+    1,1,1,1,1,1,1,1,1,1,
+
+    0,0,0,0,0,0,0,0,0,0,
+    0,0,0,0,0,0,0,0,0,0
+]
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(messages)
+
+model = LogisticRegression()
+model.fit(X, labels)
 
 @app.route("/")
 def home():
@@ -67,35 +131,23 @@ def analysis():
         plt.close()
 
     return render_template("analysis.html")
-
+   
 @app.route("/ai", methods=["GET", "POST"])
 def ai():
     result = ""
 
     if request.method == "POST":
-        msg = request.form["message"].lower()
+        user_input = request.form["message"]
 
-        # Simple AI Knowledge Base (Scam Indicators)
-        scam_words = [
-            "otp", "urgent", "bank", "verify", "click link",
-            "win prize", "lottery", "free money", "account blocked",
-            "update kyc", "limited time", "offer expires"
-        ]
+        input_data = vectorizer.transform([user_input])
+        prediction = model.predict(input_data)
 
-        score = 0
-        for word in scam_words:
-            if word in msg:
-                score += 1
-
-        # AI Decision Logic
-        if score >= 3:
-            result = "⚠️ High Risk: This message looks like a SCAM."
-        elif score == 2:
-            result = "⚠️ Suspicious: Be careful before responding."
+        if prediction[0] == 1:
+            result = "⚠️ Scam Detected!"
         else:
-            result = "✅ Looks Safe, but stay alert."
+            result = "✅ Safe Message"
 
-    return render_template("ai_check.html", result=result)    
+    return render_template("ai_check.html", result=result) 
 
 
 if __name__ == "__main__":
